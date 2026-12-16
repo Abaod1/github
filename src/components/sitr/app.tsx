@@ -13,7 +13,6 @@ import {
   Square,
   Trash2,
 } from "lucide-react";
-import { GROK_PROVIDERS, signIn } from "@/lib/auth/client";
 import { UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { buildLoader } from "@/lib/sitr/loader";
@@ -131,20 +130,12 @@ function Pitch() {
         </Feature>
       </ul>
       <div className="mt-8 flex flex-col gap-2">
-        {GROK_PROVIDERS.map((provider, index) => (
-          <button
-            key={provider.providerId}
-            type="button"
-            onClick={() => signIn(provider.providerId, { callbackURL: "/" })}
-            className={
-              index === 0
-                ? "min-h-11 rounded-xl bg-brass px-4 font-semibold text-brass-ink"
-                : "min-h-11 rounded-xl border border-line bg-raised px-4 font-medium text-fg"
-            }
-          >
-            الدخول عبر {provider.label}
-          </button>
-        ))}
+        <a
+          href="/login"
+          className="min-h-11 rounded-xl bg-brass px-4 py-2.5 text-center font-semibold text-brass-ink"
+        >
+          الدخول / إنشاء حساب
+        </a>
       </div>
       <p className="mt-4 text-sm text-muted">الدخول يربط الخزنة في حسابك، مو في أي زائر يفتح الصفحة.</p>
     </div>
