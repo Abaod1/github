@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #10140f;
+  --color-surface: #181e16;
+  --color-raised: #222a1e;
+  --color-fg: #ece6d6;
+  --color-muted: #8f8a7c;
+  --color-line: #343c2e;
+  --color-brass: #e0a24a;
+  --color-brass-ink: #1a1408;
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    min-height: 100vh;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-brass) 35%, transparent);
+    color: var(--color-fg);
+  }
+}
+
+.sitr-grid {
+  background-image:
+    linear-gradient(to left, color-mix(in srgb, var(--color-brass) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-brass) 10%, transparent) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+.is-current {
+  box-shadow: inset -3px 0 0 var(--color-brass);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sitr-rise {
+    animation: sitr-rise 220ms ease-out;
+  }
+}
+
+@keyframes sitr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sitr-rise {
+    animation: none;
+  }
+}
